@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumina Grad Studio — 1080p Editorial Graduation Video Invitation Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --studio-bg: #f6f3ee;
+    --studio-surface: #ffffff;
+    --studio-sand: #efeae1;
+    --studio-ink: #18181b;
+    --studio-muted: #64615b;
+    --studio-accent: #a66a1e;
+    --studio-accent-light: #f8efe2;
+    --studio-border: rgba(24, 24, 27, 0.1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 12% 8%, #fcfaf7 0%, #f3efe8 55%, #eae3d8 100%);
+    color: var(--studio-ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+  .font-serif-body { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .font-calligraphy { font-family: 'Alex Brush', cursive; }
+
+  /* Sleek Champagne-Titanium Mobile Mockup Frame */
+  .device-frame {
+    position: relative;
+    width: min(86vw, 348px);
+    aspect-ratio: 9 / 16;
+    border-radius: 36px;
+    padding: 9px;
+    background: linear-gradient(145deg, #e5ddd0 0%, #c8beb0 45%, #dfd6c7 100%);
+    box-shadow:
+      0 0 0 1px rgba(166, 106, 30, 0.25),
+      0 26px 60px -14px rgba(34, 26, 16, 0.26),
+      inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+  .device-frame canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 27px;
+    background: #fbf9f5;
+  }
+
+  /* Boutique Light Studio Inputs */
+  .lumina-input {
+    width: 100%;
+    background: #faf8f5;
+    border: 1px solid rgba(24, 24, 27, 0.14);
+    color: var(--studio-ink);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .lumina-input:focus {
+    outline: none;
+    border-color: var(--studio-accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(166, 106, 30, 0.14);
+  }
+  .lumina-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--studio-muted);
+    margin-bottom: 5px;
+  }
+
+  /* Custom Range Slider */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.14);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--studio-accent);
+    margin-top: -5px;
+    box-shadow: 0 2px 8px rgba(166, 106, 30, 0.45);
+  }
+
+  /* File Upload Styling */
+  input[type="file"]::file-selector-button {
+    background: var(--studio-accent-light);
+    color: var(--studio-accent);
+    border: 1px solid rgba(166, 106, 30, 0.35);
+    border-radius: 8px;
+    padding: 5px 11px;
+    margin-right: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  input[type="file"]::file-selector-button:hover {
+    background: #f2e1c7;
+  }
+
+  /* Primary Burnished Bronze CTA Button */
+  .btn-bronze {
+    background: linear-gradient(135deg, #27231e 0%, #141210 100%);
+    color: #fbf7f0;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid rgba(196, 142, 69, 0.5);
+    box-shadow: 0 10px 24px -6px rgba(24, 20, 14, 0.35);
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn-bronze:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #3a3228 0%, #1d1a16 100%);
+    box-shadow: 0 14px 28px -6px rgba(24, 20, 14, 0.45);
+  }
+  .btn-bronze:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tab-btn.active {
+    background: #18181b;
+    color: #ffffff;
+    border-color: #18181b;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(24, 24, 27, 0.18); border-radius: 99px; }
+</style>
+</head>
+<body class="antialiased selection:bg-amber-700/15 selection:text-amber-950">
+
+  <!-- Top Editorial Studio Header -->
+  <header class="border-b border-stone-900/10 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-700/25 flex items-center justify-center text-amber-800 shadow-xs">
+          <!-- Minimalist Botanical Laurel & Cap Emblem -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 4L21 8.5L12 13L3 8.5L12 4Z" stroke-linejoin="round"/>
+            <path d="M6.5 10.5V15.5C6.5 17.2 9 18.5 12 18.5C15 18.5 17.5 17.2 17.5 15.5V10.5" stroke-linecap="round"/>
+            <path d="M21 8.5V14.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-editorial text-base sm:text-lg font-bold tracking-tight text-stone-900">LUMINA GRAD STUDIO</h1>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-800/10 text-amber-900 border border-amber-800/20">1080p HD</span>
+          </div>
+          <p class="text-xs text-stone-500 hidden sm:block">Editorial Botanical &amp; Modern Luxury Graduation Motion Invitation</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="btnSoundTop" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold border border-stone-900/15 bg-stone-100/80 text-stone-800 hover:bg-stone-200/70 transition flex items-center gap-1.5 cursor-pointer">
+          <span id="soundDot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+          <span id="soundLabel">Sound: Off</span>
+        </button>
+        <button id="btnExportTop" type="button" class="btn-bronze px-4 sm:px-5 py-2 text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download 1080p Video</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- LEFT COLUMN: Live 1080x1920 Preview Stage -->
+    <section class="lg:col-span-5 flex flex-col items-center lg:sticky lg:top-20">
+      <div class="device-frame">
+        <!-- Native 1080x1920 Full HD Canvas -->
+        <canvas id="stage" width="1080" height="1920" aria-label="1080p Graduation Video Invitation Preview"></canvas>
+      </div>
+
+      <!-- Timeline Scrubber & Scene Jump Controls -->
+      <div class="w-full max-w-[348px] mt-4 bg-white/95 border border-stone-900/10 rounded-2xl p-3.5 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-stone-500 mb-1.5">
+          <span id="timeDisplay">00:00 / 00:22</span>
+          <span id="sceneNameDisplay" class="text-amber-800 font-bold">1. Editorial Cover</span>
+        </div>
+        <input id="scrubber" type="range" min="0" max="22" step="0.05" value="0" class="w-full mb-3" aria-label="Video timeline scrubber">
+
+        <!-- 4 Scene Jump Pills -->
+        <div class="grid grid-cols-4 gap-1.5 mb-3">
+          <button type="button" data-scene="0" class="scene-jump py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-100 hover:bg-amber-800/10 text-stone-700 hover:text-amber-900 border border-stone-200/80 transition cursor-pointer">1. Cover</button>
+          <button type="button" data-scene="5.2" class="scene-jump py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-100 hover:bg-amber-800/10 text-stone-700 hover:text-amber-900 border border-stone-200/80 transition cursor-pointer">2. Portrait</button>
+          <button type="button" data-scene="11.2" class="scene-jump py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-100 hover:bg-amber-800/10 text-stone-700 hover:text-amber-900 border border-stone-200/80 transition cursor-pointer">3. Schedule</button>
+          <button type="button" data-scene="16.8" class="scene-jump py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-100 hover:bg-amber-800/10 text-stone-700 hover:text-amber-900 border border-stone-200/80 transition cursor-pointer">4. Toast</button>
+        </div>
+
+        <!-- Playback & Audio Controls -->
+        <div class="flex items-center justify-center gap-2">
+          <button id="btnPlayPause" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white transition cursor-pointer">
+            Pause
+          </button>
+          <button id="btnReplay" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200/80 text-stone-800 border border-stone-200 transition cursor-pointer">
+            Replay
+          </button>
+          <button id="btnSoundStage" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-amber-800/25 bg-amber-50 hover:bg-amber-100/80 text-amber-900 transition cursor-pointer">
+            Sound: Off
+          </button>
+        </div>
+      </div>
+
+      <!-- Status & Rendered Video Result Card -->
+      <div id="statusBox" role="status" class="mt-3 text-center text-xs font-semibold text-amber-900 min-h-[20px] max-w-[348px]"></div>
+
+      <div id="exportResult" hidden class="w-full max-w-[348px] mt-3 bg-white border border-amber-800/25 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-900">1080×1920 Master Ready</span>
+          <span class="text-[11px] text-stone-500 font-medium">MP4 • 30 FPS</span>
+        </div>
+        <video id="outputVideo" controls playsinline class="w-full rounded-xl bg-stone-950 mb-3 border border-stone-200"></video>
+        <div class="flex gap-2">
+          <button id="btnSaveFile" type="button" class="btn-bronze flex-1 py-2.5 text-xs text-center cursor-pointer">Save 1080p MP4</button>
+          <button id="btnShareFile" type="button" hidden class="py-2.5 px-4 rounded-full text-xs font-semibold border border-stone-300 text-stone-800 hover:bg-stone-100 cursor-pointer">Share</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Boutique Customization Studio -->
+    <section class="lg:col-span-7 bg-white/95 border border-stone-900/10 rounded-3xl p-5 sm:p-7 shadow-xl backdrop-blur-md">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-stone-200">
+        <div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-stone-900">Personalize Your Invitation</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Customize every detail, upload your graduate's photos, and export in 1080×1920 Full HD.</p>
+        </div>
+        <button id="btnDownloadMain" type="button" class="btn-bronze px-5 py-2.5 text-xs sm:text-sm cursor-pointer">
+          Export 1080p MP4
+        </button>
+      </div>
+
+      <!-- 4 Visual Themes + Custom School Colors -->
+      <div class="mt-5">
+        <span class="studio-label mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-stone-500">1. Choose Editorial Theme or Custom School Colors</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="themeSelector">
+          <button type="button" data-theme="0" class="theme-card active text-left p-2.5 rounded-xl border-2 border-amber-700 bg-amber-50/70 transition flex items-center gap-2.5 cursor-pointer">
+            <span class="w-7 h-7 rounded-full shrink-0 border border-stone-300 shadow-xs" style="background: linear-gradient(135deg, #fbf9f5 48%, #b88435 100%);"></span>
+            <div>
+              <div class="text-xs font-bold text-stone-900 leading-tight">Ivory &amp; Gold</div>
+              <div class="text-[10px] text-stone-500">Silk Alabaster</div>
+            </div>
+          </button>
+
+          <button type="button" data-theme="1" class="theme-card text-left p-2.5 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-stone-100/80 transition flex items-center gap-2.5 cursor-pointer">
+            <span class="w-7 h-7 rounded-full shrink-0 border border-stone-300 shadow-xs" style="background: linear-gradient(135deg, #e9efe7 48%, #1c3b2d 100%);"></span>
+            <div>
+              <div class="text-xs font-bold text-stone-900 leading-tight">Sage Botanical</div>
+              <div class="text-[10px] text-stone-500">Garden Linen</div>
+            </div>
+          </button>
+
+          <button type="button" data-theme="2" class="theme-card text-left p-2.5 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-stone-100/80 transition flex items-center gap-2.5 cursor-pointer">
+            <span class="w-7 h-7 rounded-full shrink-0 border border-stone-300 shadow-xs" style="background: linear-gradient(135deg, #111318 48%, #e5c585 100%);"></span>
+            <div>
+              <div class="text-xs font-bold text-stone-900 leading-tight">Midnight Gala</div>
+              <div class="text-[10px] text-stone-500">Obsidian Foil</div>
+            </div>
+          </button>
+
+          <button type="button" data-theme="3" class="theme-card text-left p-2.5 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-stone-100/80 transition flex items-center gap-2.5 cursor-pointer">
+            <span id="customSwatch" class="w-7 h-7 rounded-full shrink-0 border border-stone-300 shadow-xs" style="background: linear-gradient(135deg, #fdfbf7 45%, #8c1d2b 100%);"></span>
+            <div>
+              <div class="text-xs font-bold text-stone-900 leading-tight">School Colors</div>
+              <div class="text-[10px] text-stone-500">Custom Pickers</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Custom School Colors Drawer -->
+        <div id="customColorDrawer" hidden class="mt-3 p-3.5 rounded-2xl bg-stone-100/80 border border-stone-200 space-y-3">
+          <div class="flex flex-wrap items-center gap-5">
+            <div class="flex items-center gap-2.5">
+              <input id="pickPrimaryColor" type="color" value="#8c1d2b" class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0">
+              <div>
+                <div class="text-[11px] font-bold text-stone-800">Primary School Color</div>
+                <div class="text-[10px] text-stone-500">Headlines, Arch &amp; Crest</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input id="pickAccentColor" type="color" value="#c5943c" class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0">
+              <div>
+                <div class="text-[11px] font-bold text-stone-800">Accent Foil Color</div>
+                <div class="text-[10px] text-stone-500">Borders, Tassel &amp; Confetti</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 border-t border-stone-200/80">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 self-center mr-1">Collegiate Presets:</span>
+            <button type="button" data-preset="#8c1d2b,#c5943c" class="school-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-stone-200/70 text-stone-800 border border-stone-200 cursor-pointer">Harvard Crimson</button>
+            <button type="button" data-preset="#0f294a,#b88c3e" class="school-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-stone-200/70 text-stone-800 border border-stone-200 cursor-pointer">Yale Navy</button>
+            <button type="button" data-preset="#1b4d89,#d49b27" class="school-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-stone-200/70 text-stone-800 border border-stone-200 cursor-pointer">UCLA Blue &amp; Gold</button>
+            <button type="button" data-preset="#990000,#19325c" class="school-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-stone-200/70 text-stone-800 border border-stone-200 cursor-pointer">Penn Quaker</button>
+            <button type="button" data-preset="#174734,#c7983e" class="school-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-stone-200/70 text-stone-800 border border-stone-200 cursor-pointer">Forest &amp; Gold</button>
+            <button type="button" data-preset="#432371,#cfa042" class="school-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-stone-200/70 text-stone-800 border border-stone-200 cursor-pointer">Royal &amp; Gold</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Clean Studio Tabs -->
+      <div class="flex gap-2 mt-6 pb-2 overflow-x-auto" role="tablist">
+        <button type="button" data-tab="tab-graduate" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold border border-stone-200 text-stone-700 transition whitespace-nowrap cursor-pointer">1. Graduate &amp; Style</button>
+        <button type="button" data-tab="tab-details" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-stone-200 text-stone-700 transition whitespace-nowrap cursor-pointer">2. Party Details</button>
+        <button type="button" data-tab="tab-media" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold border border-stone-200 text-stone-700 transition whitespace-nowrap cursor-pointer">3. Photos &amp; Audio</button>
+      </div>
+
+      <!-- TAB 1: Graduate & Style -->
+      <div id="tab-graduate" class="tab-panel mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="lumina-label" for="inEyebrow">Scene 1 Top Header</label>
+          <input id="inEyebrow" class="lumina-input" value="The Graduation Celebration Of">
+        </div>
+        <div>
+          <label class="lumina-label" for="inClassYear">Class Year</label>
+          <input id="inClassYear" class="lumina-input" value="2026">
+        </div>
+        <div>
+          <label class="lumina-label" for="inGradName">Graduate Full Name</label>
+          <input id="inGradName" class="lumina-input" value="Claire Eleanor Vance">
+        </div>
+        <div>
+          <label class="lumina-label" for="inSchool">University or High School</label>
+          <input id="inSchool" class="lumina-input" value="University of Texas at Austin">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="lumina-label" for="inDegree">Degree, Major &amp; Honors Pill</label>
+          <input id="inDegree" class="lumina-input" value="Summa Cum Laude  •  B.S. in Architecture">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="lumina-label" for="inToastHeading">Scene 4 Finale Script Heading</label>
+          <input id="inToastHeading" class="lumina-input" value="Raise a Glass to the Future">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="lumina-label" for="inClosingMsg">Scene 4 Personal Celebration Quote / Note</label>
+          <textarea id="inClosingMsg" rows="3" class="lumina-input">Join us for garden cocktails, dinner, and music as we celebrate Claire’s milestone achievement and toast to the exciting chapter ahead!</textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: Party Details -->
+      <div id="tab-details" class="tab-panel hidden mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="lumina-label" for="inDate">Event Date</label>
+          <input id="inDate" class="lumina-input" value="Saturday, May 23, 2026">
+        </div>
+        <div>
+          <label class="lumina-label" for="inTime">Event Time</label>
+          <input id="inTime" class="lumina-input" value="4:00 PM – 9:00 PM">
+        </div>
+        <div>
+          <label class="lumina-label" for="inVenue">Venue Name</label>
+          <input id="inVenue" class="lumina-input" value="The Glasshouse Conservatory">
+        </div>
+        <div>
+          <label class="lumina-label" for="inAddress">Street Address &amp; City</label>
+          <input id="inAddress" class="lumina-input" value="740 Botanical Way, Austin, TX">
+        </div>
+        <div>
+          <label class="lumina-label" for="inRsvp">RSVP Deadline &amp; Contact</label>
+          <input id="inRsvp" class="lumina-input" value="RSVP by May 10 to (512) 555-0194">
+        </div>
+        <div>
+          <label class="lumina-label" for="inDress">Dress Code / Attire</label>
+          <input id="inDress" class="lumina-input" value="Garden Cocktail Attire">
+        </div>
+      </div>
+
+      <!-- TAB 3: Photos & Audio -->
+      <div id="tab-media" class="tab-panel hidden mt-4 space-y-5">
+        <!-- Main Portrait Upload -->
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label class="lumina-label mb-0" for="inPhoto1">Senior / Graduation Portrait (Arch Frame)</label>
+            <button id="btnResetPhoto1" type="button" class="text-[11px] font-bold text-amber-800 hover:underline cursor-pointer">Restore Sample</button>
+          </div>
+          <input id="inPhoto1" type="file" accept="image/*" class="lumina-input text-xs bg-white">
+          <p class="text-[11px] text-stone-500 mt-1.5">
+            Displayed inside the architectural gallery arch in Scene 2 with a smooth Ken Burns zoom.
+          </p>
+        </div>
+
+        <!-- Secondary Throwback Cameo Photo -->
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label class="lumina-label mb-0" for="inPhoto2">Throwback / Childhood Cameo Badge (Optional)</label>
+            <div class="flex items-center gap-3">
+              <button id="btnSamplePhoto2" type="button" class="text-[11px] font-bold text-amber-800 hover:underline cursor-pointer">Sample</button>
+              <button id="btnTogglePhoto2" type="button" class="text-[11px] font-bold text-rose-700 hover:underline cursor-pointer">Hide Badge</button>
+            </div>
+          </div>
+          <input id="inPhoto2" type="file" accept="image/*" class="lumina-input text-xs bg-white">
+          <p class="text-[11px] text-stone-500 mt-1.5">
+            A charming "Then &amp; Now" circular medallion floating in the corner of the gallery arch. Click <em>Hide Badge</em> if you only want a single portrait.
+          </p>
+        </div>
+
+        <!-- Built-in Sound Effects + Custom Song Upload -->
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-4">
+          <div>
+            <label class="lumina-label" for="inAudioMix">Celebration Audio Mix</label>
+            <select id="inAudioMix" class="lumina-input bg-white">
+              <option value="both">Built-in Graduation Fanfare &amp; SFX + My Song</option>
+              <option value="fx" selected>Built-in Graduation Fanfare, Chimes &amp; Champagne SFX Only</option>
+              <option value="mus">My Uploaded Song Only</option>
+              <option value="none">Silent Video (No Audio)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="lumina-label mb-0" for="inSong">Upload Custom Song (Optional MP3 / M4A / WAV)</label>
+              <button id="btnClearSong" type="button" hidden class="text-[11px] font-bold text-rose-700 hover:underline cursor-pointer">Remove song</button>
+            </div>
+            <input id="inSong" type="file" accept="audio/*" class="lumina-input text-xs bg-white">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-500 mb-1">
+                <span class="font-bold uppercase tracking-wider">Custom Song Volume</span>
+                <span id="volVal" class="font-bold text-stone-800">65%</span>
+              </div>
+              <input id="inSongVol" type="range" min="0" max="100" value="65" class="w-full">
+            </div>
+            <div>
+              <label class="lumina-label" for="inSongOffset">Start Song At (Seconds)</label>
+              <input id="inSongOffset" type="number" min="0" step="1" value="0" class="lumina-input bg-white">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Footer -->
+      <div class="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
+        <span>Master Output: <strong class="text-stone-800">1080 × 1920 px (Full HD 9:16 • 30 FPS)</strong></span>
+        <span>Toggle <strong class="text-amber-800">Sound: On</strong> to audition the harp arpeggios, chimes &amp; champagne clink.</span>
+      </div>
+    </section>
+  </main>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ============================================================================
+     1. CANVAS & EDITORIAL / BOTANICAL THEME DEFINITIONS (1080 x 1920 FULL HD)
+     ============================================================================ */
+  const W = 1080;
+  const H = 1920;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  canvas.width = W;
+  canvas.height = H;
+
+  const THEMES = [
+    {
+      name: 'Ivory & Burnished Gold',
+      isDark: false,
+      bgTop: '#fdfbf7',
+      bgMid: '#f7f3eb',
+      bgBot: '#efe8db',
+      watermark: 'rgba(184, 132, 53, 0.075)',
+      inkPrimary: '#1c1917',
+      inkSecondary: '#57534e',
+      foilMain: '#b57d2a',
+      foilBright: '#dfb160',
+      foilDeep: '#7c5112',
+      botanical: 'rgba(138, 122, 92, 0.28)',
+      pillBg: 'rgba(181, 125, 42, 0.11)',
+      cardFill: 'rgba(255, 255, 255, 0.85)',
+      confetti: ['#c9963e', '#e3be74', '#8c6222', '#d4b483']
+    },
+    {
+      name: 'Sage & Botanical Linen',
+      isDark: false,
+      bgTop: '#f3f6f2',
+      bgMid: '#e7ede6',
+      bgBot: '#dbe4da',
+      watermark: 'rgba(26, 61, 46, 0.065)',
+      inkPrimary: '#152e23',
+      inkSecondary: '#466154',
+      foilMain: '#9c7432',
+      foilBright: '#cfa65b',
+      foilDeep: '#6b4c19',
+      botanical: 'rgba(38, 84, 62, 0.24)',
+      pillBg: 'rgba(21, 46, 35, 0.08)',
+      cardFill: 'rgba(252, 254, 251, 0.86)',
+      confetti: ['#9c7432', '#26543e', '#cfa65b', '#7da18e']
+    },
+    {
+      name: 'Midnight Gala & Champagne',
+      isDark: true,
+      bgTop: '#171b24',
+      bgMid: '#101319',
+      bgBot: '#090b0f',
+      watermark: 'rgba(229, 197, 133, 0.065)',
+      inkPrimary: '#faf6ee',
+      inkSecondary: '#c4baa8',
+      foilMain: '#e5c585',
+      foilBright: '#faeccb',
+      foilDeep: '#9e7a36',
+      botanical: 'rgba(229, 197, 133, 0.22)',
+      pillBg: 'rgba(229, 197, 133, 0.14)',
+      cardFill: 'rgba(24, 28, 38, 0.82)',
+      confetti: ['#e5c585', '#faeccb', '#b38d46', '#ffffff']
+    },
+    {
+      name: 'Custom School Colors',
+      isDark: false,
+      bgTop: '#fdfbf8',
+      bgMid: '#f6f2ec',
+      bgBot: '#ede6dc',
+      watermark: 'rgba(140, 29, 43, 0.065)',
+      inkPrimary: '#8c1d2b',
+      inkSecondary: '#4f4644',
+      foilMain: '#c5943c',
+      foilBright: '#e6bd6c',
+      foilDeep: '#875f19',
+      botanical: 'rgba(140, 29, 43, 0.2)',
+      pillBg: 'rgba(140, 29, 43, 0.09)',
+      cardFill: 'rgba(255, 255, 255, 0.88)',
+      confetti: ['#8c1d2b', '#c5943c', '#e6bd6c', '#5e111b']
+    }
+  ];
+
+  function shadeHex(hex, factor) {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return hex;
+    const r = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
+    const g = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
+    const b = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor)));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function hexAlpha(hex, a) {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return `rgba(120, 40, 40, ${a})`;
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  }
+
+  function syncCustomSchoolColors() {
+    const pri = document.getElementById('pickPrimaryColor').value;
+    const acc = document.getElementById('pickAccentColor').value;
+    const t = THEMES[3];
+    t.inkPrimary = pri;
+    t.watermark = hexAlpha(pri, 0.065);
+    t.botanical = hexAlpha(pri, 0.2);
+    t.pillBg = hexAlpha(pri, 0.09);
+    t.foilMain = acc;
+    t.foilBright = shadeHex(acc, 1.24);
+    t.foilDeep = shadeHex(acc, 0.72);
+    t.confetti = [pri, acc, shadeHex(acc, 1.2), shadeHex(pri, 0.75)];
+    document.getElementById('customSwatch').style.background = `linear-gradient(135deg, #fdfbf7 42%, ${pri} 100%)`;
+  }
+
+  // 22-Second Choreography across 4 Editorial Scenes
+  const SCENE_STARTS = [0, 5.2, 11.2, 16.8];
+  const SCENE_LABELS = [
+    '1. Editorial Cover',
+    '2. Portrait Arch',
+    '3. Event Timeline',
+    '4. Champagne Toast'
+  ];
+  const DURATION = 22.0;
+
+  let currentThemeIdx = 0;
+  let userPhoto1 = null;
+  let userPhoto2 = null;
+  let showCameoBadge = true;
+  let userAudioBuffer = null;
+
+  /* ============================================================================
+     2. HIGH-RESOLUTION EDITORIAL SAMPLE PORTRAITS (CORS-SAFE CANVAS ARTWORK)
+     ============================================================================ */
+  function generateEditorialSample(type = 1) {
+    const off = document.createElement('canvas');
+    off.width = 760;
+    off.height = 920;
+    const c = off.getContext('2d');
+
+    if (type === 1) {
+      // Warm sunlit editorial graduation portrait illustration
+      const bg = c.createLinearGradient(0, 0, 760, 920);
+      bg.addColorStop(0, '#f3ece0');
+      bg.addColorStop(0.55, '#e5d8c3');
+      bg.addColorStop(1, '#d3c1a5');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, 760, 920);
+
+      // Soft sunbeam diagonal light
+      const sun = c.createRadialGradient(540, 210, 20, 540, 210, 520);
+      sun.addColorStop(0, 'rgba(255, 250, 238, 0.85)');
+      sun.addColorStop(1, 'rgba(255, 250, 238, 0)');
+      c.fillStyle = sun;
+      c.fillRect(0, 0, 760, 920);
+
+      // Architectural window shadow lines
+      c.strokeStyle = 'rgba(166, 128, 72, 0.18)';
+      c.lineWidth = 3;
+      c.strokeRect(70, 70, 620, 780);
+
+      // Tailored Charcoal/Navy Graduation Gown
+      const gown = c.createLinearGradient(160, 560, 600, 920);
+      gown.addColorStop(0, '#272932');
+      gown.addColorStop(1, '#14151a');
+      c.fillStyle = gown;
+      c.beginPath();
+      c.moveTo(120, 920);
+      c.quadraticCurveTo(165, 625, 310, 585);
+      c.lineTo(450, 585);
+      c.quadraticCurveTo(595, 625, 640, 920);
+      c.closePath();
+      c.fill();
+
+      // Champagne Satin Honor Stole
+      const stole = c.createLinearGradient(260, 585, 500, 920);
+      stole.addColorStop(0, '#f5e2ba');
+      stole.addColorStop(0.5, '#cfa04c');
+      stole.addColorStop(1, '#9e7226');
+      c.fillStyle = stole;
+      c.beginPath();
+      c.moveTo(295, 588);
+      c.lineTo(345, 588);
+      c.lineTo(325, 920);
+      c.lineTo(255, 920);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(465, 588);
+      c.lineTo(415, 588);
+      c.lineTo(435, 920);
+      c.lineTo(505, 920);
+      c.closePath();
+      c.fill();
+
+      // Neck & Portrait Silhouette
+      c.fillStyle = '#d9ac8f';
+      c.beginPath();
+      c.roundRect(350, 515, 60, 85, 22);
+      c.fill();
+
+      // Soft Waves Hair
+      c.fillStyle = '#3b2820';
+      c.beginPath();
+      c.ellipse(380, 425, 114, 152, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Portrait Face
+      const face = c.createLinearGradient(305, 330, 455, 520);
+      face.addColorStop(0, '#f0c7ad');
+      face.addColorStop(1, '#d6a487');
+      c.fillStyle = face;
+      c.beginPath();
+      c.ellipse(380, 420, 78, 98, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Classic Mortarboard Cap
+      c.fillStyle = '#1b1d24';
+      c.beginPath();
+      c.moveTo(380, 245);
+      c.lineTo(550, 302);
+      c.lineTo(380, 358);
+      c.lineTo(210, 302);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#d6a856';
+      c.lineWidth = 3;
+      c.stroke();
+
+      // Cap Crown
+      c.fillStyle = '#232630';
+      c.beginPath();
+      c.moveTo(295, 330);
+      c.quadraticCurveTo(380, 368, 465, 330);
+      c.lineTo(455, 370);
+      c.quadraticCurveTo(380, 398, 305, 370);
+      c.closePath();
+      c.fill();
+
+      // Gold Tassel
+      c.strokeStyle = '#dfb160';
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(380, 302);
+      c.lineTo(502, 334);
+      c.lineTo(506, 430);
+      c.stroke();
+      c.fillStyle = '#dfb160';
+      c.beginPath();
+      c.arc(380, 302, 8, 0, Math.PI * 2);
+      c.fill();
+      c.fillRect(498, 426, 16, 32);
+
+      // Subtle Sample Watermark Pill
+      c.fillStyle = 'rgba(28, 25, 23, 0.72)';
+      c.beginPath();
+      c.roundRect(235, 835, 290, 38, 19);
+      c.fill();
+      c.fillStyle = '#f8ecd4';
+      c.font = '600 16px "Plus Jakarta Sans", sans-serif';
+      c.textAlign = 'center';
+      c.fillText('SAMPLE SENIOR PORTRAIT', 380, 859);
+    } else {
+      // Throwback / Childhood First Day of School Polaroid Sample
+      c.fillStyle = '#efe7da';
+      c.fillRect(0, 0, 760, 760);
+
+      // Chalkboard & Little Backpack Silhouette
+      c.fillStyle = '#2b3d34';
+      c.beginPath();
+      c.roundRect(110, 110, 540, 340, 24);
+      c.fill();
+      c.strokeStyle = '#b5843c';
+      c.lineWidth = 8;
+      c.stroke();
+
+      c.fillStyle = '#f4ede2';
+      c.font = 'italic 54px "Playfair Display", Georgia, serif';
+      c.textAlign = 'center';
+      c.fillText('First Day', 380, 255);
+      c.font = '600 32px "Plus Jakarta Sans", sans-serif';
+      c.fillStyle = '#e3be74';
+      c.fillText('CLASS OF 2026', 380, 325);
+
+      // Cute Star & Apple Emblem
+      c.fillStyle = '#b57d2a';
+      c.beginPath();
+      c.arc(380, 565, 58, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#fffaf0';
+      c.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      c.fillText('THEN', 380, 574);
+    }
+
+    const img = new Image();
+    img.src = off.toDataURL('image/png');
+    return img;
+  }
+
+  const SAMPLE_PORTRAIT = generateEditorialSample(1);
+  const SAMPLE_CAMEO = generateEditorialSample(2);
+  userPhoto1 = SAMPLE_PORTRAIT;
+  userPhoto2 = SAMPLE_CAMEO;
+
+  // Deterministic particles for gold foil flecks & champagne bubbles
+  const FOIL_FLECKS = Array.from({ length: 58 }, (_, i) => ({
+    x: ((i * 157 + 29) % 1000) / 1000,
+    y: ((i * 283 + 61) % 1000) / 1000,
+    size: 3 + (i % 4) * 1.8,
+    speedY: 0.036 + (i % 5) * 0.012,
+    drift: 18 + (i % 6) * 8,
+    phase: i * 0.92,
+    rotSpeed: (i % 2 === 0 ? 1 : -1) * (1.5 + (i % 4) * 0.6),
+    colorIdx: i % 4
+  }));
+
+  /* ============================================================================
+     3. EASING & EDITORIAL TYPOGRAPHY HELPERS
+     ============================================================================ */
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const easeOutCubic = (x) => { x = clamp01(x); return 1 - Math.pow(1 - x, 3); };
+  const easeOutQuint = (x) => { x = clamp01(x); return 1 - Math.pow(1 - x, 5); };
+  const easeInOutSine = (x) => { x = clamp01(x); return -(Math.cos(Math.PI * x) - 1) / 2; };
+  const easeOutBack = (x) => {
+    x = clamp01(x);
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+  const seg = (t, start, dur) => clamp01((t - start) / (dur || 0.75));
+
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? el.value : '';
+  }
+
+  function createFoilGradient(x1, y1, x2, y2, th) {
+    const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0, th.foilDeep);
+    g.addColorStop(0.35, th.foilBright);
+    g.addColorStop(0.6, th.foilMain);
+    g.addColorStop(0.85, th.foilBright);
+    g.addColorStop(1, th.foilDeep);
+    return g;
+  }
+
+  function drawEditorialReveal(text, x, y, opts) {
+    const {
+      size = 48,
+      font = 'Playfair Display',
+      weight = '600',
+      italic = false,
+      color = '#1c1917',
+      progress = 1,
+      maxWidth = 880,
+      letterSpacing = 0,
+      align = 'center'
+    } = opts;
+
+    if (!text || progress <= 0.001) return;
+    const p = easeOutQuint(progress);
+
+    ctx.save();
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+
+    let fontSize = size;
+    const buildFont = (sz) => {
+      if (font === 'Alex Brush') return `${sz}px "Alex Brush", cursive`;
+      if (font === 'Cormorant Garamond') return `${italic ? 'italic ' : ''}${weight} ${sz}px "Cormorant Garamond", Georgia, serif`;
+      if (font === 'Plus Jakarta Sans') return `${weight} ${sz}px "Plus Jakarta Sans", sans-serif`;
+      return `${italic ? 'italic ' : ''}${weight} ${sz}px "Playfair Display", Georgia, serif`;
+    };
+
+    if (letterSpacing && 'letterSpacing' in ctx) {
+      ctx.letterSpacing = `${letterSpacing}px`;
+    }
+    ctx.font = buildFont(fontSize);
+    const measured = ctx.measureText(text).width;
+    if (measured > maxWidth) {
+      fontSize = Math.floor(fontSize * (maxWidth / measured));
+      ctx.font = buildFont(fontSize);
+    }
+
+    const clipH = fontSize * 1.7;
+    const clipX = align === 'left' ? x - 20 : x - maxWidth / 2 - 40;
+    ctx.beginPath();
+    ctx.rect(clipX, y - clipH / 2, maxWidth + 80, clipH);
+    ctx.clip();
+
+    ctx.globalAlpha *= clamp01(progress * 1.45);
+    ctx.fillStyle = color;
+    const offsetY = (1 - p) * (fontSize * 0.8);
+    ctx.fillText(text, x, y + offsetY);
+    ctx.restore();
+  }
+
+  function drawParagraphLines(text, x, y, maxWidth, lineHeight, fontSize, color, progress) {
+    if (!text || progress <= 0.001) return;
+    ctx.save();
+    ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+    const words = text.split(/\s+/);
+    const lines = [];
+    let line = '';
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    ctx.restore();
+
+    lines.forEach((ln, idx) => {
+      drawEditorialReveal(ln, x, y + idx * lineHeight, {
+        size: fontSize,
+        font: 'Cormorant Garamond',
+        weight: '600',
+        color,
+        progress: seg(progress, idx * 0.14, 0.65),
+        maxWidth: maxWidth + 40
+      });
+    });
+  }
+
+  /* ============================================================================
+     4. BOTANICAL & EDITORIAL VECTOR ILLUSTRATIONS
+     ============================================================================ */
+  // Delicate Botanical Olive/Eucalyptus Sprig Corner Flourish
+  function drawBotanicalSprig(x, y, scale, rotation, progress, th) {
+    const p = easeOutCubic(progress);
+    if (p <= 0.01) return;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.scale(scale * p, scale * p);
+    ctx.strokeStyle = th.botanical;
+    ctx.fillStyle = th.botanical;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+
+    // Curved graceful stem
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(45, -65, 115, -110, 195, -135);
+    ctx.stroke();
+
+    // Paired botanical leaves along stem
+    const leaves = [
+      [38, -46, -0.85, 26],
+      [52, -38, 0.35, 24],
+      [88, -82, -0.78, 30],
+      [104, -74, 0.32, 28],
+      [142, -112, -0.7, 26],
+      [156, -104, 0.28, 24],
+      [195, -135, -0.25, 28]
+    ];
+    leaves.forEach(([lx, ly, ang, len]) => {
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(ang);
+      ctx.beginPath();
+      ctx.ellipse(len * 0.5, 0, len * 0.5, len * 0.19, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  // Editorial Double-Rule Frame + Botanical Corner Sprigs
+  function drawEditorialBorder(t, progress, th) {
+    const p = easeOutCubic(progress);
+    const pad = 64;
+    const innerPad = 80;
+
+    ctx.save();
+    ctx.strokeStyle = createFoilGradient(pad, pad, W - pad, H - pad, th);
+    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = 0.85 * p;
+    ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+    ctx.lineWidth = 1.1;
+    ctx.globalAlpha = 0.5 * p;
+    ctx.strokeRect(innerPad, innerPad, W - innerPad * 2, H - innerPad * 2);
+    ctx.restore();
+
+    // Subtle botanical corner sprigs
+    const sway = Math.sin(t * 1.1) * 0.025;
+    drawBotanicalSprig(innerPad + 6, H - innerPad - 6, 1.05, sway, progress, th);
+    drawBotanicalSprig(W - innerPad - 6, innerPad + 6, 1.05, Math.PI + sway, progress, th);
+  }
+
+  // Minimalist Gold-Foil Mortarboard & Pendulum Tassel Emblem (Scene 1)
+  function drawEditorialMortarboard(cx, cy, lt, th) {
+    const enter = easeOutBack(seg(lt, 0.25, 1.05));
+    if (enter <= 0.01) return;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(enter, enter);
+
+    const foil = createFoilGradient(-170, -80, 170, 90, th);
+
+    // Subtle concentric hairline rings behind cap
+    ctx.strokeStyle = th.foilMain;
+    ctx.lineWidth = 1.4;
+    ctx.globalAlpha = 0.32;
+    ctx.beginPath();
+    ctx.arc(0, 0, 175, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.globalAlpha = 1;
+    const floatY = Math.sin(lt * 2.2) * 7;
+    ctx.translate(0, floatY);
+
+    // Cap Skull Base
+    ctx.fillStyle = th.inkPrimary;
+    ctx.beginPath();
+    ctx.moveTo(-84, 8);
+    ctx.quadraticCurveTo(0, 44, 84, 8);
+    ctx.lineTo(78, 58);
+    ctx.quadraticCurveTo(0, 88, -78, 58);
+    ctx.closePath();
+    ctx.fill();
+
+    // Diamond Board Top
+    ctx.fillStyle = foil;
+    ctx.beginPath();
+    ctx.moveTo(0, -64);
+    ctx.lineTo(156, -8);
+    ctx.lineTo(0, 48);
+    ctx.lineTo(-156, -8);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = th.foilDeep;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Pendulum Gold Tassel
+    const swing = Math.sin(lt * 3.4) * 14 * Math.exp(-lt * 0.12) + Math.sin(lt * 2.0) * 5;
+    ctx.strokeStyle = th.foilMain;
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, -8);
+    ctx.quadraticCurveTo(68, 2, 118 + swing * 0.4, 20);
+    ctx.lineTo(122 + swing, 86);
+    ctx.stroke();
+
+    ctx.fillStyle = th.foilBright;
+    ctx.beginPath();
+    ctx.arc(0, -8, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tassel Fringe
+    ctx.save();
+    ctx.translate(122 + swing, 86);
+    ctx.rotate(-swing * 0.02);
+    ctx.fillStyle = foil;
+    ctx.beginPath();
+    ctx.moveTo(-9, 0);
+    ctx.lineTo(9, 0);
+    ctx.lineTo(14, 34);
+    ctx.lineTo(-14, 34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // Architectural Cathedral Gallery Arch Portrait + Throwback Cameo (Scene 2)
+  function drawGalleryArchPortrait(cx, cy, archW, archH, lt, th) {
+    const enter = easeOutCubic(seg(lt, 0.15, 0.95));
+    if (enter <= 0.01) return;
+
+    const r = archW / 2;
+    const left = cx - r;
+    const top = cy - archH / 2;
+    const bot = cy + archH / 2;
+    const arcCenterY = top + r;
+
+    ctx.save();
+    ctx.globalAlpha = enter;
+    const slideY = (1 - enter) * 35;
+    ctx.translate(0, slideY);
+
+    // Offset Decorative Shadow Arch Mat
+    ctx.strokeStyle = th.foilMain;
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.45 * enter;
+    ctx.beginPath();
+    ctx.moveTo(left + 18, bot + 18);
+    ctx.lineTo(left + 18, arcCenterY + 18);
+    ctx.arc(cx + 18, arcCenterY + 18, r, Math.PI, 0, false);
+    ctx.lineTo(left + archW + 18, bot + 18);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Clip Main Arch for Portrait
+    ctx.globalAlpha = enter;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(left, bot);
+    ctx.lineTo(left, arcCenterY);
+    ctx.arc(cx, arcCenterY, r, Math.PI, 0, false);
+    ctx.lineTo(left + archW, bot);
+    ctx.closePath();
+    ctx.clip();
+
+    if (userPhoto1) {
+      const zoom = 1 + 0.055 * (lt / 6.0);
+      const imgAspect = userPhoto1.naturalWidth / userPhoto1.naturalHeight;
+      const boxAspect = archW / archH;
+      let dw, dh;
+      if (imgAspect > boxAspect) {
+        dh = archH * zoom;
+        dw = dh * imgAspect;
+      } else {
+        dw = archW * zoom;
+        dh = dw / imgAspect;
+      }
+      ctx.drawImage(userPhoto1, cx - dw / 2, cy - dh / 2, dw, dh);
+    }
+    ctx.restore();
+
+    // Crisp Foil Arch Border
+    ctx.strokeStyle = createFoilGradient(left, top, left + archW, bot, th);
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(left, bot);
+    ctx.lineTo(left, arcCenterY);
+    ctx.arc(cx, arcCenterY, r, Math.PI, 0, false);
+    ctx.lineTo(left + archW, bot);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Optional Floating Circular Throwback / Childhood Cameo Medallion
+    if (showCameoBadge && userPhoto2) {
+      const badgeScale = easeOutBack(seg(lt, 0.55, 0.85));
+      const bx = left + archW - 22;
+      const by = bot - 38;
+      const br = 104;
+
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(badgeScale, badgeScale);
+
+      // Soft Drop Shadow
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = th.bgTop;
+      ctx.beginPath();
+      ctx.arc(0, 0, br + 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // Clip Circular Cameo Image
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, br, 0, Math.PI * 2);
+      ctx.clip();
+      const sw = Math.min(userPhoto2.naturalWidth, userPhoto2.naturalHeight);
+      const sx = (userPhoto2.naturalWidth - sw) / 2;
+      const sy = (userPhoto2.naturalHeight - sw) / 2;
+      ctx.drawImage(userPhoto2, sx, sy, sw, sw, -br, -br, br * 2, br * 2);
+      ctx.restore();
+
+      // Foil Rim
+      ctx.strokeStyle = createFoilGradient(-br, -br, br, br, th);
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, br, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // Editorial Split-Column Vertical Timeline Node (Scene 3)
+  function drawTimelineMilestone(idx, iconType, eyebrow, primaryText, secondaryText, spineX, y, lt, th) {
+    const enter = easeOutCubic(seg(lt, 0.45 + idx * 0.65, 0.85));
+    if (enter <= 0.005) return;
+
+    ctx.save();
+    ctx.globalAlpha = enter;
+
+    // Medallion Node on Vertical Spine
+    const nodeR = 46;
+    const scaleNode = easeOutBack(seg(lt, 0.45 + idx * 0.65, 0.75));
+    ctx.save();
+    ctx.translate(spineX, y);
+    ctx.scale(scaleNode, scaleNode);
+
+    ctx.fillStyle = th.bgTop;
+    ctx.beginPath();
+    ctx.arc(0, 0, nodeR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = createFoilGradient(-nodeR, -nodeR, nodeR, nodeR, th);
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    // Minimalist Vector Icon Inside Node
+    ctx.strokeStyle = th.inkPrimary;
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (iconType === 'date') {
+      ctx.strokeRect(-18, -15, 36, 33);
+      ctx.beginPath();
+      ctx.moveTo(-18, -5);
+      ctx.lineTo(18, -5);
+      ctx.moveTo(-9, -20);
+      ctx.lineTo(-9, -11);
+      ctx.moveTo(9, -20);
+      ctx.lineTo(9, -11);
+      ctx.stroke();
+    } else if (iconType === 'venue') {
+      ctx.beginPath();
+      ctx.arc(0, -5, 14, Math.PI, 0, false);
+      ctx.bezierCurveTo(14, 7, 0, 21, 0, 21);
+      ctx.bezierCurveTo(0, 21, -14, 7, -14, -5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -5, 4.5, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      // Envelope / RSVP Icon
+      ctx.strokeRect(-19, -13, 38, 26);
+      ctx.beginPath();
+      ctx.moveTo(-19, -13);
+      ctx.lineTo(0, 3);
+      ctx.lineTo(19, -13);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Right-Column Editorial Details
+    const contentX = spineX + 86;
+    const slideX = (1 - enter) * 32;
+
+    drawEditorialReveal(eyebrow.toUpperCase(), contentX + slideX, y - 56, {
+      size: 22,
+      font: 'Plus Jakarta Sans',
+      weight: '700',
+      color: th.foilMain,
+      progress: enter,
+      maxWidth: 660,
+      letterSpacing: 4,
+      align: 'left'
+    });
+
+    drawEditorialReveal(primaryText, contentX + slideX, y - 4, {
+      size: 46,
+      font: 'Playfair Display',
+      weight: '700',
+      color: th.inkPrimary,
+      progress: enter,
+      maxWidth: 660,
+      align: 'left'
+    });
+
+    drawEditorialReveal(secondaryText, contentX + slideX, y + 52, {
+      size: 36,
+      font: 'Cormorant Garamond',
+      weight: '600',
+      color: th.inkSecondary,
+      progress: enter,
+      maxWidth: 660,
+      align: 'left'
+    });
+
+    ctx.restore();
+  }
+
+  // Clinking Champagne Coupes Vector Illustration (Scene 4)
+  function drawClinkingChampagneCoupes(cx, cy, lt, th) {
+    const enter = easeOutBack(seg(lt, 0.15, 0.95));
+    if (enter <= 0.01) return;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(enter, enter);
+
+    const foil = createFoilGradient(-140, -120, 140, 120, th);
+    const clinkAngle = Math.sin(lt * 2.5) * 0.05 + 0.14;
+
+    // Sparkle rays radiating from clink point
+    const sparklePulse = 0.65 + 0.35 * Math.sin(lt * 5.0);
+    ctx.save();
+    ctx.translate(0, -68);
+    ctx.strokeStyle = th.foilMain;
+    ctx.lineWidth = 2.4;
+    ctx.globalAlpha = sparklePulse;
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4 + 0.2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 20, Math.sin(a) * 20);
+      ctx.lineTo(Math.cos(a) * 44, Math.sin(a) * 44);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Helper to draw one coupe glass
+    const drawCoupe = (side) => {
+      ctx.save();
+      ctx.translate(side * 58, 25);
+      ctx.rotate(-side * clinkAngle);
+
+      // Champagne Liquid Fill
+      ctx.fillStyle = th.isDark ? 'rgba(229, 197, 133, 0.26)' : 'rgba(218, 172, 92, 0.28)';
+      ctx.beginPath();
+      ctx.moveTo(-46, -68);
+      ctx.lineTo(46, -68);
+      ctx.quadraticCurveTo(44, -26, 0, -24);
+      ctx.quadraticCurveTo(-44, -26, -46, -68);
+      ctx.closePath();
+      ctx.fill();
+
+      // Coupe Bowl & Stem Outline
+      ctx.strokeStyle = foil;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-52, -84);
+      ctx.lineTo(52, -84);
+      ctx.quadraticCurveTo(50, -24, 0, -22);
+      ctx.quadraticCurveTo(-50, -24, -52, -84);
+      ctx.moveTo(0, -22);
+      ctx.lineTo(0, 68);
+      ctx.moveTo(-34, 68);
+      ctx.lineTo(34, 68);
+      ctx.stroke();
+
+      // Rising Effervescent Bubbles
+      ctx.fillStyle = th.foilBright;
+      for (let b = 0; b < 5; b++) {
+        const by = -32 - ((lt * 38 + b * 11) % 46);
+        const bx = Math.sin(lt * 4 + b * 2) * 16;
+        ctx.beginPath();
+        ctx.arc(bx, by, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    };
+
+    drawCoupe(-1);
+    drawCoupe(1);
+    ctx.restore();
+  }
+
+  /* ============================================================================
+     5. MASTER 4-SCENE RENDERER (1080 x 1920)
+     ============================================================================ */
+  function drawBackgroundAndWatermark(t, th) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, th.bgTop);
+    bg.addColorStop(0.5, th.bgMid);
+    bg.addColorStop(1, th.bgBot);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Oversized Kinetic Editorial Class Year Watermark in Background
+    const yr = val('inClassYear') || '2026';
+    ctx.save();
+    ctx.fillStyle = th.watermark;
+    ctx.font = 'italic 700 410px "Playfair Display", Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const driftX = Math.sin(t * 0.35) * 28;
+    ctx.fillText(yr, W / 2 + driftX, H * 0.52);
+    ctx.restore();
+  }
+
+  function drawFloatingFoilConfetti(t, th, boost = 1) {
+    ctx.save();
+    for (const f of FOIL_FLECKS) {
+      const py = ((f.y + t * f.speedY) % 1.06) - 0.03;
+      const px = f.x * W + Math.sin(t * 0.85 + f.phase) * f.drift;
+      const shimmer = 0.55 + 0.45 * Math.sin(t * 3.5 + f.phase);
+      ctx.globalAlpha = 0.72 * shimmer * boost;
+      ctx.fillStyle = th.confetti[f.colorIdx % th.confetti.length];
+
+      ctx.save();
+      ctx.translate(px, py * H);
+      ctx.rotate(t * f.rotSpeed + f.phase);
+      ctx.fillRect(-f.size, -f.size * 0.45, f.size * 2, f.size * 0.9);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawScene(sceneIdx, lt, globalT, th) {
+    const foilGrad = createFoilGradient(180, 0, W - 180, 0, th);
+
+    if (sceneIdx === 0) {
+      /* --- SCENE 1: EDITORIAL MAGAZINE COVER & TASSEL DROP (0.0s - 5.2s) --- */
+      drawEditorialBorder(globalT, seg(lt, 0, 1.1), th);
+
+      drawEditorialReveal(val('inEyebrow').toUpperCase(), W / 2, 335, {
+        size: 26,
+        font: 'Plus Jakarta Sans',
+        weight: '700',
+        color: th.foilMain,
+        progress: seg(lt, 0.25, 0.8),
+        letterSpacing: 8,
+        maxWidth: 840
+      });
+
+      // Gold-Foil Mortarboard & Pendulum Tassel
+      drawEditorialMortarboard(W / 2, 595, lt, th);
+
+      // Sweeping Calligraphy + Editorial Serif Graduate Name
+      drawEditorialReveal('Class of ' + val('inClassYear'), W / 2, 845, {
+        size: 96,
+        font: 'Alex Brush',
+        color: foilGrad,
+        progress: seg(lt, 0.9, 0.95),
+        maxWidth: 860
+      });
+
+      drawEditorialReveal(val('inGradName'), W / 2, 995, {
+        size: 86,
+        font: 'Playfair Display',
+        weight: '700',
+        color: th.inkPrimary,
+        progress: seg(lt, 1.25, 1.0),
+        maxWidth: 860
+      });
+
+      // Thin Gold Divider Line
+      const lineP = easeOutCubic(seg(lt, 1.65, 0.8));
+      if (lineP > 0.01) {
+        ctx.save();
+        ctx.strokeStyle = foilGrad;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 210 * lineP, 1105);
+        ctx.lineTo(W / 2 + 210 * lineP, 1105);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawEditorialReveal(val('inSchool').toUpperCase(), W / 2, 1190, {
+        size: 28,
+        font: 'Plus Jakarta Sans',
+        weight: '700',
+        color: th.inkSecondary,
+        progress: seg(lt, 1.85, 0.85),
+        letterSpacing: 6,
+        maxWidth: 840
+      });
+
+      drawEditorialReveal('You are cordially invited to a Graduation Party', W / 2, 1465, {
+        size: 40,
+        font: 'Cormorant Garamond',
+        italic: true,
+        weight: '600',
+        color: th.inkSecondary,
+        progress: seg(lt, 2.2, 0.9),
+        maxWidth: 820
+      });
+
+    } else if (sceneIdx === 1) {
+      /* --- SCENE 2: THE GALLERY ARCH & DUAL-PHOTO STORY (5.2s - 11.2s) --- */
+      drawEditorialBorder(globalT, 1, th);
+
+      drawEditorialReveal('HONORING OUR GRADUATE', W / 2, 235, {
+        size: 24,
+        font: 'Plus Jakarta Sans',
+        weight: '700',
+        color: th.foilMain,
+        progress: seg(lt, 0.1, 0.75),
+        letterSpacing: 8
+      });
+
+      // Cathedral Gallery Arch Portrait + Optional Throwback Cameo
+      drawGalleryArchPortrait(W / 2, 690, 560, 710, lt, th);
+
+      // Graduate Name
+      drawEditorialReveal(val('inGradName'), W / 2, 1175, {
+        size: 74,
+        font: 'Playfair Display',
+        weight: '700',
+        color: th.inkPrimary,
+        progress: seg(lt, 0.75, 0.95),
+        maxWidth: 860
+      });
+
+      // Academic Honors / Degree Pill Badge
+      const pillP = easeOutCubic(seg(lt, 1.05, 0.85));
+      if (pillP > 0.01) {
+        const degText = val('inDegree');
+        ctx.save();
+        ctx.globalAlpha = pillP;
+        ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+        const tw = Math.min(820, ctx.measureText(degText).width + 76);
+        ctx.fillStyle = th.pillBg;
+        ctx.strokeStyle = th.foilMain;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - tw / 2, 1272, tw, 64, 32);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        drawEditorialReveal(degText, W / 2, 1304, {
+          size: 26,
+          font: 'Plus Jakarta Sans',
+          weight: '600',
+          color: th.inkPrimary,
+          progress: seg(lt, 1.15, 0.8),
+          maxWidth: 780
+        });
+      }
+
+      drawEditorialReveal(val('inSchool'), W / 2, 1415, {
+        size: 40,
+        font: 'Cormorant Garamond',
+        italic: true,
+        weight: '600',
+        color: th.inkSecondary,
+        progress: seg(lt, 1.35, 0.85),
+        maxWidth: 840
+      });
+
+    } else if (sceneIdx === 2) {
+      /* --- SCENE 3: SPLIT-COLUMN EDITORIAL TIMELINE (11.2s - 16.8s) --- */
+      drawEditorialBorder(globalT, 1, th);
+
+      drawEditorialReveal('THE CELEBRATION DETAILS', W / 2, 245, {
+        size: 25,
+        font: 'Plus Jakarta Sans',
+        weight: '700',
+        color: th.foilMain,
+        progress: seg(lt, 0.1, 0.75),
+        letterSpacing: 8
+      });
+
+      drawEditorialReveal('When & Where', W / 2, 345, {
+        size: 98,
+        font: 'Alex Brush',
+        color: th.inkPrimary,
+        progress: seg(lt, 0.25, 0.9),
+        maxWidth: 840
+      });
+
+      // Vertical Gold Timeline Spine
+      const spineX = 215;
+      const spineTop = 530;
+      const spineBot = 1390;
+      const spineProg = easeOutCubic(seg(lt, 0.3, 1.4));
+      if (spineProg > 0.01) {
+        ctx.save();
+        ctx.strokeStyle = foilGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(spineX, spineTop);
+        ctx.lineTo(spineX, spineTop + (spineBot - spineTop) * spineProg);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3 Staggered Timeline Milestone Nodes
+      drawTimelineMilestone(0, 'date', 'Date & Time', val('inDate'), val('inTime'), spineX, 610, lt, th);
+      drawTimelineMilestone(1, 'venue', 'Location', val('inVenue'), val('inAddress'), spineX, 955, lt, th);
+      drawTimelineMilestone(2, 'rsvp', 'RSVP & Attire', val('inRsvp'), val('inDress'), spineX, 1300, lt, th);
+
+    } else {
+      /* --- SCENE 4: CHAMPAGNE TOAST & CONFETTI FINALE (16.8s - 22.0s) --- */
+      drawEditorialBorder(globalT, 1, th);
+
+      // Animated Clinking Champagne Coupes
+      drawClinkingChampagneCoupes(W / 2, 435, lt, th);
+
+      drawEditorialReveal(val('inToastHeading'), W / 2, 675, {
+        size: 96,
+        font: 'Alex Brush',
+        color: foilGrad,
+        progress: seg(lt, 0.4, 0.95),
+        maxWidth: 860
+      });
+
+      // Personal Quote / Celebration Note
+      drawParagraphLines(
+        val('inClosingMsg'),
+        W / 2,
+        825,
+        740,
+        64,
+        42,
+        th.inkPrimary,
+        seg(lt, 0.85, 1.3)
+      );
+
+      // Commemorative Class Seal at Bottom
+      const sealP = easeOutBack(seg(lt, 1.5, 0.9));
+      if (sealP > 0.01) {
+        ctx.save();
+        ctx.translate(W / 2, 1345);
+        ctx.scale(sealP, sealP);
+
+        ctx.strokeStyle = foilGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 118, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 104, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = th.foilMain;
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('CLASS OF', 0, -24);
+
+        ctx.fillStyle = th.inkPrimary;
+        ctx.font = '700 54px "Playfair Display", Georgia, serif';
+        ctx.fillText(val('inClassYear') || '2026', 0, 26);
+        ctx.restore();
+      }
+    }
+  }
+
+  function renderFrame(t, isExporting = false) {
+    const th = THEMES[currentThemeIdx];
+    drawBackgroundAndWatermark(t, th);
+
+    let sceneIdx = 0;
+    for (let i = SCENE_STARTS.length - 1; i >= 0; i--) {
+      if (t >= SCENE_STARTS[i]) {
+        sceneIdx = i;
+        break;
+      }
+    }
+    const lt = t - SCENE_STARTS[sceneIdx];
+
+    // Cross-dissolve between scenes
+    const transDur = 0.55;
+    if (lt < transDur && (sceneIdx > 0 || !isExporting)) {
+      const prevIdx = (sceneIdx + 3) % 4;
+      const prevDur = sceneIdx > 0
+        ? SCENE_STARTS[sceneIdx] - SCENE_STARTS[sceneIdx - 1]
+        : DURATION - SCENE_STARTS[3];
+      const fade = easeInOutSine(lt / transDur);
+
+      ctx.save();
+      ctx.globalAlpha = 1 - fade;
+      drawScene(prevIdx, prevDur + lt * 0.4, t, th);
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = fade;
+      drawScene(sceneIdx, lt, t, th);
+      ctx.restore();
+    } else {
+      drawScene(sceneIdx, lt, t, th);
+    }
+
+    drawFloatingFoilConfetti(t, th, sceneIdx === 3 ? 1.45 : 0.85);
+
+    if (isExporting) {
+      if (t < 0.35) {
+        ctx.fillStyle = `rgba(250, 248, 245, ${1 - t / 0.35})`;
+        ctx.fillRect(0, 0, W, H);
+      } else if (t > DURATION - 0.55) {
+        ctx.fillStyle = `rgba(250, 248, 245, ${(t - (DURATION - 0.55)) / 0.55})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    return sceneIdx;
+  }
+
+  /* ============================================================================
+     6. SYNCHRONIZED WEB AUDIO API CELEBRATION SCORE & CHAMPAGNE SFX ENGINE
+     ============================================================================ */
+  function getAudioMixMode() {
+    return document.getElementById('inAudioMix').value;
+  }
+
+  function scheduleGraduationAudio(audioCtx, startTime, offsetSeconds = 0) {
+    const mixMode = getAudioMixMode();
+    const masterGain = audioCtx.createGain();
+    const compressor = audioCtx.createDynamicsCompressor();
+    compressor.threshold.value = -14;
+    compressor.ratio.value = 3;
+    masterGain.gain.value = 0.86;
+    masterGain.connect(compressor);
+    compressor.connect(audioCtx.destination);
+
+    const noiseLen = audioCtx.sampleRate * 2;
+    const noiseBuf = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+    const noiseData = noiseBuf.getChannelData(0);
+    for (let i = 0; i < noiseLen; i++) noiseData[i] = Math.random() * 2 - 1;
+
+    const fxBus = audioCtx.createGain();
+    fxBus.gain.value = (mixMode === 'both' || mixMode === 'fx') ? 1.0 : 0.0;
+    fxBus.connect(masterGain);
+
+    const at = (relT) => startTime + (relT - offsetSeconds);
+
+    // Acoustic Harp / Piano Plucked Harmonic Tone
+    function playHarpNote(freq, relT, dur = 1.8, peak = 0.16) {
+      if (relT + dur < offsetSeconds || relT > DURATION) return;
+      const t = Math.max(startTime, at(relT));
+      [1, 2, 3].forEach((mult, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq * mult, t);
+        const amp = peak * (idx === 0 ? 1 : idx === 1 ? 0.32 : 0.1);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(amp, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur / (idx + 1));
+        osc.connect(g);
+        g.connect(fxBus);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+      });
+    }
+
+    // Crystal Champagne Glass Clink ('Ting!') + Effervescent Fizz
+    function playChampagneClink(relT) {
+      if (relT + 1.4 < offsetSeconds || relT > DURATION) return;
+      const t = Math.max(startTime, at(relT));
+
+      // Crystal glass bell partials
+      [2840, 4320, 6190].forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.14 / (idx + 1), t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / (idx * 0.6 + 1));
+        osc.connect(g);
+        g.connect(fxBus);
+        osc.start(t);
+        osc.stop(t + 1.2);
+      });
+
+      // Effervescent bubble shimmer
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(7200, t);
+      bp.Q.value = 2.4;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.0001, t + 0.05);
+      ng.gain.linearRampToValueAtTime(0.11, t + 0.15);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      src.connect(bp);
+      bp.connect(ng);
+      ng.connect(fxBus);
+      src.start(t + 0.05);
+      src.stop(t + 1.15);
+    }
+
+    // Warm Major-9th Pad Chord
+    function playPad(freqs, relT, dur = 4.6, peak = 0.055) {
+      if (relT + dur < offsetSeconds || relT > DURATION) return;
+      const t = Math.max(startTime, at(relT));
+      freqs.forEach((f) => {
+        const osc = audioCtx.createOscillator();
+        const lp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(650, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(peak, t + 0.7);
+        g.gain.setValueAtTime(peak, t + dur - 0.9);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(fxBus);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+      });
+    }
+
+    // --- CHOREOGRAPHED 22-SECOND CELEBRATION SCORE ---
+    // Scene 1 (0.0s - 5.2s): Uplifting Harp Arpeggio + Graduation Fanfare
+    playPad([261.63, 329.63, 392.00, 493.88], 0.1, 5.0, 0.055);
+    [523.25, 659.25, 783.99, 987.77, 1046.50].forEach((f, i) => playHarpNote(f, 0.25 + i * 0.15, 1.8, 0.14));
+    playHarpNote(783.99, 1.6, 1.3, 0.15);
+    playHarpNote(880.00, 2.1, 1.3, 0.15);
+    playHarpNote(987.77, 2.6, 1.4, 0.16);
+    playHarpNote(1046.50, 3.15, 2.0, 0.18);
+
+    // Scene 2 (5.2s - 11.2s): Gallery Arch Portrait Reveal & Sparkle Chimes
+    playPad([349.23, 440.00, 523.25, 659.25], 5.2, 5.8, 0.055);
+    [1046.50, 1318.51, 1567.98].forEach((f, i) => playHarpNote(f, 5.35 + i * 0.11, 1.6, 0.13));
+    playHarpNote(880.00, 6.8, 1.5, 0.15);
+    playHarpNote(783.99, 7.5, 1.4, 0.14);
+    playHarpNote(659.25, 8.2, 1.6, 0.14);
+    playHarpNote(783.99, 9.1, 1.9, 0.15);
+
+    // Scene 3 (11.2s - 16.8s): 3 Timeline Milestone Chimes
+    playPad([293.66, 392.00, 493.88, 587.33], 11.2, 5.4, 0.05);
+    playHarpNote(1046.50, 11.65, 1.5, 0.14);
+    playHarpNote(1174.66, 12.30, 1.5, 0.14);
+    playHarpNote(1318.51, 12.95, 1.7, 0.15);
+    playHarpNote(1567.98, 14.4, 1.6, 0.12);
+    playHarpNote(1318.51, 15.2, 1.6, 0.12);
+
+    // Scene 4 (16.8s - 22.0s): Champagne Glass Clink + Grand Toast Finale
+    playChampagneClink(17.15);
+    playPad([261.63, 329.63, 392.00, 523.25], 16.8, 5.1, 0.065);
+    [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98].forEach((f, i) => playHarpNote(f, 17.45 + i * 0.14, 2.3, 0.14));
+    playHarpNote(1318.51, 19.3, 1.9, 0.14);
+    playHarpNote(1567.98, 20.0, 2.1, 0.17);
+
+    // Custom Uploaded Song Mix
+    if (userAudioBuffer && (mixMode === 'both' || mixMode === 'mus')) {
+      const musicSrc = audioCtx.createBufferSource();
+      const musicGain = audioCtx.createGain();
+      musicSrc.buffer = userAudioBuffer;
+      musicSrc.loop = true;
+
+      const vol = (Number(val('inSongVol')) || 0) / 100;
+      const userStart = Math.max(0, Number(val('inSongOffset')) || 0);
+      const bufferOffset = (userStart + offsetSeconds) % userAudioBuffer.duration;
+      const remaining = Math.max(0.1, DURATION - offsetSeconds);
+
+      musicGain.gain.setValueAtTime(0.001, startTime);
+      musicGain.gain.linearRampToValueAtTime(vol, startTime + Math.min(0.7, remaining * 0.2));
+      if (remaining > 1.1) {
+        musicGain.gain.setValueAtTime(vol, startTime + remaining - 0.9);
+        musicGain.gain.linearRampToValueAtTime(0.0001, startTime + remaining);
+      }
+
+      musicSrc.connect(musicGain);
+      musicGain.connect(masterGain);
+      musicSrc.start(startTime, bufferOffset);
+      musicSrc.stop(startTime + remaining);
+    }
+
+    const endTime = startTime + Math.max(0.1, DURATION - offsetSeconds);
+    masterGain.gain.setValueAtTime(0.86, Math.max(startTime, endTime - 0.7));
+    masterGain.gain.linearRampToValueAtTime(0.0001, endTime);
+
+    return masterGain;
+  }
+
+  /* ============================================================================
+     7. INTERACTIVE PLAYBACK, SCRUBBER & LIVE AUDIO SYNC
+     ============================================================================ */
+  let playhead = 0;
+  let isPlaying = true;
+  let isExporting = false;
+  let lastFrameNow = performance.now();
+
+  let liveAudioCtx = null;
+  let liveMasterGain = null;
+  let soundEnabled = false;
+
+  const scrubber = document.getElementById('scrubber');
+  const timeDisplay = document.getElementById('timeDisplay');
+  const sceneNameDisplay = document.getElementById('sceneNameDisplay');
+  const btnPlayPause = document.getElementById('btnPlayPause');
+  const statusBox = document.getElementById('statusBox');
+
+  function stopLiveAudio() {
+    if (liveMasterGain && liveAudioCtx) {
+      try {
+        liveMasterGain.gain.cancelScheduledValues(liveAudioCtx.currentTime);
+        liveMasterGain.gain.setTargetAtTime(0, liveAudioCtx.currentTime, 0.02);
+      } catch (e) {}
+      liveMasterGain = null;
+    }
+  }
+
+  function startLiveAudio(fromTime = playhead) {
+    if (!soundEnabled || !isPlaying || isExporting) return;
+    stopLiveAudio();
+    try {
+      liveAudioCtx = liveAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (liveAudioCtx.state === 'suspended') liveAudioCtx.resume();
+      liveMasterGain = scheduleGraduationAudio(liveAudioCtx, liveAudioCtx.currentTime + 0.03, fromTime);
+    } catch (e) {}
+  }
+
+  function updateSoundUI() {
+    const label = soundEnabled ? 'Sound: On' : 'Sound: Off';
+    document.getElementById('soundLabel').textContent = label;
+    document.getElementById('btnSoundStage').textContent = label;
+    const dot = document.getElementById('soundDot');
+    dot.className = soundEnabled
+      ? 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]'
+      : 'w-2 h-2 rounded-full bg-stone-400';
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    updateSoundUI();
+    if (soundEnabled) {
+      if (!isPlaying) {
+        isPlaying = true;
+        btnPlayPause.textContent = 'Pause';
+      }
+      startLiveAudio(playhead);
+    } else {
+      stopLiveAudio();
+    }
+  }
+
+  document.getElementById('btnSoundTop').addEventListener('click', toggleSound);
+  document.getElementById('btnSoundStage').addEventListener('click', toggleSound);
+
+  btnPlayPause.addEventListener('click', () => {
+    if (isExporting) return;
+    isPlaying = !isPlaying;
+    btnPlayPause.textContent = isPlaying ? 'Pause' : 'Play';
+    if (isPlaying) {
+      lastFrameNow = performance.now();
+      startLiveAudio(playhead);
+    } else {
+      stopLiveAudio();
+    }
+  });
+
+  document.getElementById('btnReplay').addEventListener('click', () => {
+    if (isExporting) return;
+    playhead = 0;
+    isPlaying = true;
+    btnPlayPause.textContent = 'Pause';
+    lastFrameNow = performance.now();
+    startLiveAudio(0);
+  });
+
+  document.querySelectorAll('.scene-jump').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (isExporting) return;
+      playhead = Number(btn.dataset.scene) || 0;
+      lastFrameNow = performance.now();
+      if (soundEnabled && isPlaying) startLiveAudio(playhead);
+    });
+  });
+
+  scrubber.addEventListener('input', () => {
+    if (isExporting) return;
+    playhead = Number(scrubber.value);
+    stopLiveAudio();
+  });
+  scrubber.addEventListener('change', () => {
+    if (isExporting) return;
+    if (soundEnabled && isPlaying) startLiveAudio(playhead);
+  });
+
+  function formatSec(s) {
+    const sec = Math.floor(s);
+    return `00:${sec < 10 ? '0' : ''}${sec}`;
+  }
+
+  function animationLoop(now) {
+    const dt = Math.min(0.1, (now - lastFrameNow) / 1000);
+    lastFrameNow = now;
+
+    if (!isExporting) {
+      if (isPlaying) {
+        const prev = playhead;
+        playhead += dt;
+        if (playhead >= DURATION) {
+          playhead %= DURATION;
+          if (soundEnabled && prev > DURATION - 0.5) startLiveAudio(0);
+        }
+      }
+      const activeScene = renderFrame(playhead, false);
+      scrubber.value = playhead.toFixed(2);
+      timeDisplay.textContent = `${formatSec(playhead)} / 00:22`;
+      sceneNameDisplay.textContent = SCENE_LABELS[activeScene];
+    }
+
+    requestAnimationFrame(animationLoop);
+  }
+
+  /* ============================================================================
+     8. STUDIO CONTROLS, THEME SWITCHER & PHOTO/AUDIO UPLOADS
+     ============================================================================ */
+  const customColorDrawer = document.getElementById('customColorDrawer');
+
+  document.querySelectorAll('.theme-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      currentThemeIdx = Number(card.dataset.theme) || 0;
+      document.querySelectorAll('.theme-card').forEach((c) => {
+        c.classList.remove('active', 'border-2', 'border-amber-700', 'bg-amber-50/70');
+        c.classList.add('border', 'border-stone-200', 'bg-stone-50/60');
+      });
+      card.classList.add('active', 'border-2', 'border-amber-700', 'bg-amber-50/70');
+      card.classList.remove('border', 'border-stone-200', 'bg-stone-50/60');
+
+      if (currentThemeIdx === 3) {
+        syncCustomSchoolColors();
+        customColorDrawer.hidden = false;
+      } else {
+        customColorDrawer.hidden = true;
+      }
+    });
+  });
+
+  document.getElementById('pickPrimaryColor').addEventListener('input', syncCustomSchoolColors);
+  document.getElementById('pickAccentColor').addEventListener('input', syncCustomSchoolColors);
+  document.querySelectorAll('.school-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [pri, acc] = btn.dataset.preset.split(',');
+      document.getElementById('pickPrimaryColor').value = pri;
+      document.getElementById('pickAccentColor').value = acc;
+      syncCustomSchoolColors();
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('hidden', p.id !== target);
+      });
+    });
+  });
+
+  // Portrait 1 Upload & Sample Reset
+  const inPhoto1 = document.getElementById('inPhoto1');
+  inPhoto1.addEventListener('change', () => {
+    const file = inPhoto1.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      userPhoto1 = img;
+      statusBox.textContent = 'Senior portrait updated! Jump to 2. Portrait to preview.';
+    };
+    img.onerror = () => {
+      statusBox.textContent = 'Could not read that image file. Please try a JPG or PNG.';
+    };
+    img.src = URL.createObjectURL(file);
+  });
+  document.getElementById('btnResetPhoto1').addEventListener('click', () => {
+    userPhoto1 = SAMPLE_PORTRAIT;
+    inPhoto1.value = '';
+    statusBox.textContent = 'Restored editorial sample senior portrait.';
+  });
+
+  // Throwback Cameo 2 Upload, Sample & Toggle
+  const inPhoto2 = document.getElementById('inPhoto2');
+  const btnTogglePhoto2 = document.getElementById('btnTogglePhoto2');
+  inPhoto2.addEventListener('change', () => {
+    const file = inPhoto2.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      userPhoto2 = img;
+      showCameoBadge = true;
+      btnTogglePhoto2.textContent = 'Hide Badge';
+      statusBox.textContent = 'Throwback cameo updated! Jump to 2. Portrait to preview.';
+    };
+    img.src = URL.createObjectURL(file);
+  });
+  document.getElementById('btnSamplePhoto2').addEventListener('click', () => {
+    userPhoto2 = SAMPLE_CAMEO;
+    showCameoBadge = true;
+    btnTogglePhoto2.textContent = 'Hide Badge';
+    inPhoto2.value = '';
+    statusBox.textContent = 'Loaded sample throwback badge.';
+  });
+  btnTogglePhoto2.addEventListener('click', () => {
+    showCameoBadge = !showCameoBadge;
+    btnTogglePhoto2.textContent = showCameoBadge ? 'Hide Badge' : 'Show Badge';
+    statusBox.textContent = showCameoBadge ? 'Throwback cameo badge visible.' : 'Throwback cameo badge hidden.';
+  });
+
+  // Song Upload
+  const inSong = document.getElementById('inSong');
+  const btnClearSong = document.getElementById('btnClearSong');
+  inSong.addEventListener('change', async () => {
+    const file = inSong.files[0];
+    if (!file) return;
+    statusBox.textContent = 'Decoding custom song…';
+    try {
+      const tempCtx = new OfflineAudioContext(1, 1, 48000);
+      userAudioBuffer = await tempCtx.decodeAudioData(await file.arrayBuffer());
+      btnClearSong.hidden = false;
+      if (document.getElementById('inAudioMix').value === 'fx') {
+        document.getElementById('inAudioMix').value = 'both';
+      }
+      statusBox.textContent = 'Custom song ready! Toggle Sound: On to audition.';
+      if (soundEnabled) startLiveAudio(playhead);
+    } catch (e) {
+      userAudioBuffer = null;
+      statusBox.textContent = 'Could not decode that audio file. Please try an MP3, M4A, or WAV.';
+    }
+  });
+  btnClearSong.addEventListener('click', () => {
+    userAudioBuffer = null;
+    inSong.value = '';
+    btnClearSong.hidden = true;
+    if (soundEnabled) startLiveAudio(playhead);
+  });
+
+  document.getElementById('inSongVol').addEventListener('input', (e) => {
+    document.getElementById('volVal').textContent = `${e.target.value}%`;
+  });
+  document.getElementById('inAudioMix').addEventListener('change', () => {
+    if (soundEnabled) startLiveAudio(playhead);
+  });
+
+  /* ============================================================================
+     9. NATIVE 1080x1920 FULL HD MP4 ENCODER & MUXER (WEBCODECS + FALLBACK)
+     ============================================================================ */
+  function strBytes(s) {
+    return new Uint8Array([...s].map((c) => c.charCodeAt(0)));
+  }
+  function u32Bytes(...nums) {
+    const out = new Uint8Array(nums.length * 4);
+    const dv = new DataView(out.buffer);
+    nums.forEach((n, i) => dv.setUint32(i * 4, n));
+    return out;
+  }
+  function mp4Box(type, ...parts) {
+    let total = 8;
+    parts.forEach((p) => { total += p.length; });
+    const out = new Uint8Array(total);
+    new DataView(out.buffer).setUint32(0, total);
+    out.set(strBytes(type), 4);
+    let offset = 8;
+    parts.forEach((p) => { out.set(p, offset); offset += p.length; });
+    return out;
+  }
+
+  async function encodeOfflineAudioAAC() {
+    const mixMode = getAudioMixMode();
+    if (mixMode === 'none' || (mixMode === 'mus' && !userAudioBuffer)) return null;
+    if (!(window.AudioEncoder && window.AudioData && window.OfflineAudioContext)) return null;
+
+    const sampleRate = 48000;
+    const cfg = { codec: 'mp4a.40.2', sampleRate, numberOfChannels: 1, bitrate: 128000 };
+    try {
+      const sup = await AudioEncoder.isConfigSupported(cfg);
+      if (!sup.supported) return null;
+
+      const offline = new OfflineAudioContext(1, Math.ceil(DURATION * sampleRate), sampleRate);
+      scheduleGraduationAudio(offline, 0, 0);
+      const rendered = await offline.startRendering();
+      const pcm = rendered.getChannelData(0);
+
+      const chunks = [];
+      let description = null;
+      let encErr = null;
+
+      const encoder = new AudioEncoder({
+        output(chunk, meta) {
+          const buf = new Uint8Array(chunk.byteLength);
+          chunk.copyTo(buf);
+          chunks.push({ data: buf });
+          if (meta && meta.decoderConfig && meta.decoderConfig.description) {
+            description = new Uint8Array(meta.decoderConfig.description);
+          }
+        },
+        error(e) { encErr = e; }
+      });
+
+      encoder.configure(cfg);
+      const step = 4800;
+      for (let i = 0; i < pcm.length; i += step) {
+        const frames = Math.min(step, pcm.length - i);
+        const audioData = new AudioData({
+          format: 'f32-planar',
+          sampleRate,
+          numberOfFrames: frames,
+          numberOfChannels: 1,
+          timestamp: Math.round((i * 1e6) / sampleRate),
+          data: pcm.slice(i, i + frames)
+        });
+        encoder.encode(audioData);
+        audioData.close();
+      }
+      await encoder.flush();
+      encoder.close();
+
+      if (encErr || !description || !chunks.length) return null;
+      return { samples: chunks, desc: description, sr: sampleRate };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function mux1080pMp4(videoSamples, avcDesc, totalFrames, fps, audioTrack) {
+    const timescale = fps * 1000;
+    const durationMs = Math.round((totalFrames / fps) * 1000);
+    const keyFrames = [];
+    const videoSizes = [];
+    let totalVideoBytes = 0;
+
+    videoSamples.forEach((s, idx) => {
+      if (s.key) keyFrames.push(idx + 1);
+      videoSizes.push(s.data.length);
+      totalVideoBytes += s.data.length;
+    });
+
+    const audioSizes = [];
+    let totalAudioBytes = 0;
+    if (audioTrack) {
+      audioTrack.samples.forEach((s) => {
+        audioSizes.push(s.data.length);
+        totalAudioBytes += s.data.length;
+      });
+    }
+
+    const ftyp = mp4Box('ftyp', strBytes('isom'), u32Bytes(512), strBytes('isomiso2avc1mp41'));
+
+    function buildTkhd(trackId, volume, w, h) {
+      const tk = new Uint8Array(84);
+      const dv = new DataView(tk.buffer);
+      dv.setUint32(0, 3);
+      dv.setUint32(12, trackId);
+      dv.setUint32(20, durationMs);
+      dv.setUint16(36, volume);
+      dv.setUint32(40, 65536);
+      dv.setUint32(56, 65536);
+      dv.setUint32(72, 1073741824);
+      dv.setUint32(76, w * 65536);
+      dv.setUint32(80, h * 65536);
+      return mp4Box('tkhd', tk);
+    }
+
+    function buildMdhd(scale, dur) {
+      const md = new Uint8Array(24);
+      const dv = new DataView(md.buffer);
+      dv.setUint32(12, scale);
+      dv.setUint32(16, dur);
+      dv.setUint16(20, 0x55c4);
+      return mp4Box('mdhd', md);
+    }
+
+    function buildHdlr(kind) {
+      const hd = new Uint8Array(25);
+      hd.set(strBytes(kind), 8);
+      return mp4Box('hdlr', hd);
+    }
+
+    const dinf = mp4Box('dinf', mp4Box('dref', u32Bytes(0, 1), mp4Box('url ', u32Bytes(1))));
+
+    function buildMoov(mdatDataOffset) {
+      const mv = new Uint8Array(100);
+      const mvd = new DataView(mv.buffer);
+      mvd.setUint32(12, 1000);
+      mvd.setUint32(16, durationMs);
+      mvd.setUint32(20, 65536);
+      mvd.setUint16(24, 256);
+      mvd.setUint32(36, 65536);
+      mvd.setUint32(52, 65536);
+      mvd.setUint32(68, 1073741824);
+      mvd.setUint32(96, audioTrack ? 3 : 2);
+
+      const avc1 = new Uint8Array(78);
+      const avd = new DataView(avc1.buffer);
+      avd.setUint16(6, 1);
+      avd.setUint16(24, W);
+      avd.setUint16(26, H);
+      avd.setUint32(28, 4718592);
+      avd.setUint32(32, 4718592);
+      avd.setUint16(40, 1);
+      avd.setUint16(74, 24);
+      avd.setUint16(76, 65535);
+
+      const vStbl = mp4Box(
+        'stbl',
+        mp4Box('stsd', u32Bytes(0, 1), mp4Box('avc1', avc1, mp4Box('avcC', avcDesc))),
+        mp4Box('stts', u32Bytes(0, 1, totalFrames, 1000)),
+        mp4Box('stss', u32Bytes(0, keyFrames.length, ...keyFrames)),
+        mp4Box('stsc', u32Bytes(0, 1, 1, totalFrames, 1)),
+        mp4Box('stsz', u32Bytes(0, 0, totalFrames, ...videoSizes)),
+        mp4Box('stco', u32Bytes(0, 1, mdatDataOffset))
+      );
+
+      const tracks = [
+        mp4Box('mvhd', mv),
+        mp4Box(
+          'trak',
+          buildTkhd(1, 0, W, H),
+          mp4Box('mdia', buildMdhd(timescale, totalFrames * 1000), buildHdlr('vide'), mp4Box('minf', mp4Box('vmhd', u32Bytes(1), new Uint8Array(8)), dinf, vStbl))
+        )
+      ];
+
+      if (audioTrack) {
+        const A = audioTrack.samples.length;
+        const asc = [...audioTrack.desc];
+        const sd = [5, asc.length, ...asc];
+        const dc = [4, 13 + sd.length, 0x40, 0x15, ...new Array(11).fill(0), ...sd];
+        const es = [3, 3 + dc.length + 3, 0, 0, 0, ...dc, 6, 1, 2];
+
+        const mp4a = new Uint8Array(28);
+        const ad = new DataView(mp4a.buffer);
+        ad.setUint16(6, 1);
+        ad.setUint16(16, 1);
+        ad.setUint16(18, 16);
+        ad.setUint32(24, audioTrack.sr * 65536);
+
+        const aStbl = mp4Box(
+          'stbl',
+          mp4Box('stsd', u32Bytes(0, 1), mp4Box('mp4a', mp4a, mp4Box('esds', u32Bytes(0), new Uint8Array(es)))),
+          mp4Box('stts', u32Bytes(0, 1, A, 1024)),
+          mp4Box('stsc', u32Bytes(0, 1, 1, A, 1)),
+          mp4Box('stsz', u32Bytes(0, 0, A, ...audioSizes)),
+          mp4Box('stco', u32Bytes(0, 1, mdatDataOffset + totalVideoBytes))
+        );
+
+        tracks.push(
+          mp4Box(
+            'trak',
+            buildTkhd(2, 256, 0, 0),
+            mp4Box('mdia', buildMdhd(audioTrack.sr, A * 1024), buildHdlr('soun'), mp4Box('minf', mp4Box('smhd', u32Bytes(0, 0)), dinf, aStbl))
+          )
+        );
+      }
+
+      return mp4Box('moov', ...tracks);
+    }
+
+    const moovDummy = buildMoov(0);
+    const mdatOffset = ftyp.length + moovDummy.length + 8;
+    const mdatHeader = new Uint8Array(8);
+    new DataView(mdatHeader.buffer).setUint32(0, totalVideoBytes + totalAudioBytes + 8);
+    mdatHeader.set(strBytes('mdat'), 4);
+
+    const blobParts = [
+      ftyp,
+      buildMoov(mdatOffset),
+      mdatHeader,
+      ...videoSamples.map((s) => s.data),
+      ...(audioTrack ? audioTrack.samples.map((s) => s.data) : [])
+    ];
+
+    return new Blob(blobParts, { type: 'video/mp4' });
+  }
+
+  function presentExportedVideo(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const drawer = document.getElementById('exportResult');
+    const vid = document.getElementById('outputVideo');
+    const btnSave = document.getElementById('btnSaveFile');
+    const btnShare = document.getElementById('btnShareFile');
+
+    if (vid.dataset.blobUrl) URL.revokeObjectURL(vid.dataset.blobUrl);
+    vid.dataset.blobUrl = url;
+    vid.src = url;
+    drawer.hidden = false;
+
+    btnSave.onclick = () => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      statusBox.textContent = 'Downloading 1080×1920 MP4… Check your Downloads folder.';
+    };
+
+    let shareFile = null;
+    try { shareFile = new File([blob], filename, { type: blob.type }); } catch (e) {}
+    if (shareFile && navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+      btnShare.hidden = false;
+      btnShare.onclick = () => {
+        navigator.share({ files: [shareFile], title: 'Graduation Video Invitation' }).catch(() => {});
+      };
+    } else {
+      btnShare.hidden = true;
+    }
+
+    btnSave.click();
+    statusBox.textContent = '1080p Full HD video ready! Watch below or click Save 1080p MP4.';
+    drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  async function run1080pWebCodecsExport() {
+    if (!(window.VideoEncoder && window.VideoFrame)) return false;
+
+    const FPS = 30;
+    const totalFrames = Math.round(DURATION * FPS);
+    const codecsToTry = ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a'];
+    let chosenConfig = null;
+
+    for (const codec of codecsToTry) {
+      const cfg = {
+        codec,
+        width: W,
+        height: H,
+        bitrate: 8_500_000,
+        framerate: FPS,
+        avc: { format: 'avc' }
+      };
+      try {
+        const res = await VideoEncoder.isConfigSupported(cfg);
+        if (res.supported) { chosenConfig = cfg; break; }
+      } catch (e) {}
+    }
+
+    if (!chosenConfig) return false;
+
+    try {
+      await Promise.all([
+        document.fonts.load('96px "Alex Brush"'),
+        document.fonts.load('700 86px "Playfair Display"'),
+        document.fonts.load('600 42px "Cormorant Garamond"')
+      ]);
+
+      const samples = [];
+      let avcDesc = null;
+      let encodeErr = null;
+
+      const encoder = new VideoEncoder({
+        output(chunk, meta) {
+          const buf = new Uint8Array(chunk.byteLength);
+          chunk.copyTo(buf);
+          samples.push({ data: buf, key: chunk.type === 'key' });
+          if (meta && meta.decoderConfig && meta.decoderConfig.description) {
+            avcDesc = new Uint8Array(meta.decoderConfig.description);
+          }
+        },
+        error(e) { encodeErr = e; }
+      });
+
+      stopLiveAudio();
+      isExporting = true;
+      encoder.configure(chosenConfig);
+
+      for (let i = 0; i < totalFrames; i++) {
+        if (encodeErr) throw encodeErr;
+        const t = i / FPS;
+        renderFrame(t, true);
+
+        const frame = new VideoFrame(canvas, { timestamp: Math.round((i * 1e6) / FPS) });
+        encoder.encode(frame, { keyFrame: i % FPS === 0 });
+        frame.close();
+
+        while (encoder.encodeQueueSize > 6) {
+          await new Promise((r) => setTimeout(r, 4));
+        }
+        if (i % 12 === 0) {
+          const pct = Math.round((i / totalFrames) * 100);
+          statusBox.textContent = `Rendering 1080×1920 Full HD… ${pct}%`;
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      }
+
+      await encoder.flush();
+      encoder.close();
+      isExporting = false;
+
+      if (!avcDesc || samples.length !== totalFrames) throw new Error('Incomplete encode');
+
+      statusBox.textContent = 'Mastering graduation audio & packaging MP4…';
+      const audioTrack = await encodeOfflineAudioAAC();
+      const finalMp4 = mux1080pMp4(samples, avcDesc, totalFrames, FPS, audioTrack);
+      presentExportedVideo(finalMp4, 'graduation-invitation-1080p.mp4');
+      return true;
+    } catch (e) {
+      isExporting = false;
+      return false;
+    }
+  }
+
+  async function runMediaRecorderFallback() {
+    const mimeCandidates = [
+      ['video/mp4;codecs=avc1', 'mp4'],
+      ['video/mp4', 'mp4'],
+      ['video/webm;codecs=vp9', 'webm'],
+      ['video/webm', 'webm']
+    ];
+    const supported = mimeCandidates.find(([m]) => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+    if (!supported) {
+      statusBox.textContent = 'Video export is not supported in this browser. Please open in Chrome or Safari.';
+      return;
+    }
+
+    stopLiveAudio();
+    isExporting = true;
+    const stream = canvas.captureStream(30);
+    let recCtx = null;
+
+    if (getAudioMixMode() !== 'none') {
+      try {
+        recCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = recCtx.createMediaStreamDestination();
+        const master = scheduleGraduationAudio(recCtx, recCtx.currentTime + 0.05, 0);
+        master.connect(dest);
+        dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+      } catch (e) {}
+    }
+
+    const chunks = [];
+    const recorder = new MediaRecorder(stream, {
+      mimeType: supported[0],
+      videoBitsPerSecond: 8_500_000
+    });
+    recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+
+    const startWall = performance.now();
+    recorder.start(250);
+
+    await new Promise((resolve) => {
+      function step(now) {
+        const elapsed = (now - startWall) / 1000;
+        if (elapsed >= DURATION) {
+          recorder.stop();
+          resolve();
+          return;
+        }
+        renderFrame(elapsed, true);
+        statusBox.textContent = `Recording 1080p video… ${Math.ceil(DURATION - elapsed)}s remaining`;
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    await new Promise((r) => { recorder.onstop = r; });
+    if (recCtx) recCtx.close();
+    isExporting = false;
+
+    const blob = new Blob(chunks, { type: supported[0].split(';')[0] });
+    presentExportedVideo(blob, `graduation-invitation-1080p.${supported[1]}`);
+  }
+
+  async function handleExportClick() {
+    if (isExporting) return;
+    if (getAudioMixMode() === 'mus' && !userAudioBuffer) {
+      statusBox.textContent = 'Please upload your custom song first, or switch the audio mix option.';
+      return;
+    }
+
+    const exportBtns = [document.getElementById('btnExportTop'), document.getElementById('btnDownloadMain')];
+    exportBtns.forEach((b) => { b.disabled = true; });
+    statusBox.textContent = 'Preparing 1080×1920 Full HD master…';
+
+    const ok = await run1080pWebCodecsExport();
+    if (!ok) {
+      await runMediaRecorderFallback();
+    }
+
+    exportBtns.forEach((b) => { b.disabled = false; });
+    lastFrameNow = performance.now();
+  }
+
+  document.getElementById('btnExportTop').addEventListener('click', handleExportClick);
+  document.getElementById('btnDownloadMain').addEventListener('click', handleExportClick);
+
+  // Launch Live Preview Loop
+  requestAnimationFrame(animationLoop);
+})();
+</script>
+</body>
+</html>
