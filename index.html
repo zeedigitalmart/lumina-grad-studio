@@ -339,7 +339,7 @@
         </div>
         <div>
           <label class="lumina-label" for="inClassYear">Class Year</label>
-          <input id="inClassYear" class="lumina-input" value="2026">
+          <input id="inClassYear" class="lumina-input" value="2027">
         </div>
         <div>
           <label class="lumina-label" for="inGradName">Graduate Full Name</label>
@@ -367,7 +367,7 @@
       <div id="tab-details" class="tab-panel hidden mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label class="lumina-label" for="inDate">Event Date</label>
-          <input id="inDate" class="lumina-input" value="Saturday, May 23, 2026">
+          <input id="inDate" class="lumina-input" value="Saturday, May 22, 2027">
         </div>
         <div>
           <label class="lumina-label" for="inTime">Event Time</label>
@@ -750,7 +750,7 @@
       c.fillText('First Day', 380, 255);
       c.font = '600 32px "Plus Jakarta Sans", sans-serif';
       c.fillStyle = '#e3be74';
-      c.fillText('CLASS OF 2026', 380, 325);
+      c.fillText('CLASS OF 2027', 380, 325);
 
       // Cute Star & Apple Emblem
       c.fillStyle = '#b57d2a';
@@ -1342,7 +1342,7 @@
     ctx.fillRect(0, 0, W, H);
 
     // Oversized Kinetic Editorial Class Year Watermark in Background
-    const yr = val('inClassYear') || '2026';
+    const yr = val('inClassYear') || '2027';
     ctx.save();
     ctx.fillStyle = th.watermark;
     ctx.font = 'italic 700 410px "Playfair Display", Georgia, serif';
@@ -1599,7 +1599,7 @@
 
         ctx.fillStyle = th.inkPrimary;
         ctx.font = '700 54px "Playfair Display", Georgia, serif';
-        ctx.fillText(val('inClassYear') || '2026', 0, 26);
+        ctx.fillText(val('inClassYear') || '2027', 0, 26);
         ctx.restore();
       }
     }
